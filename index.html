@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akhil Yadav</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#12041f; --ink:#f6eaff; --muted:#a58bc0; --pink:#ff3d81; --amber:#ffb43b; --line:rgba(246,234,255,.16); }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font-family:"DM Sans",system-ui,sans-serif; line-height:1.6; overflow-x:hidden; }
+  body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(60vmax 40vmax at 90% -10%, rgba(255,61,129,.22), transparent 60%),
+      radial-gradient(50vmax 40vmax at -10% 110%, rgba(110,60,255,.28), transparent 60%); }
+  main { max-width:760px; margin:0 auto; padding:0 24px; }
+  .hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; }
+  .hero h1 { font-family:"Unbounded","Arial Black",sans-serif; font-weight:900;
+    font-size:clamp(3.6rem,22vw,9rem); line-height:.95; letter-spacing:-.03em;
+    color:transparent; -webkit-text-stroke:1.5px rgba(246,234,255,.45);
+    background:
+      radial-gradient(circle 150px at var(--x,30%) var(--y,50%), var(--pink), var(--amber) 45%, transparent 75%),
+      linear-gradient(rgba(246,234,255,.08), rgba(246,234,255,.08));
+    -webkit-background-clip:text; background-clip:text; user-select:none; }
+  .hero p { margin-top:28px; max-width:30ch; font-size:1.15rem; color:var(--muted); }
+  .hero a.go { margin-top:32px; align-self:flex-start; color:var(--ink); text-decoration:none; font-weight:500; border-bottom:2px solid var(--pink); padding-bottom:2px; }
+  section { padding:72px 0; border-top:1px solid var(--line); }
+  h2 { font-family:"Unbounded",sans-serif; font-weight:800; font-size:1.6rem; margin-bottom:24px; letter-spacing:-.01em; }
+  .about p { max-width:52ch; font-size:1.05rem; }
+  .about p + p { margin-top:14px; color:var(--muted); }
+  details { border-bottom:1px solid var(--line); }
+  summary { list-style:none; cursor:pointer; padding:20px 0; display:flex; justify-content:space-between; align-items:center; font-family:"Unbounded",sans-serif; font-weight:800; font-size:1.1rem; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; color:var(--pink); font-size:1.6rem; transition:transform .25s; }
+  details[open] summary::after { transform:rotate(45deg); }
+  details p { padding:0 0 22px; max-width:48ch; color:var(--muted); }
+  .links { display:flex; flex-wrap:wrap; gap:12px; }
+  .links a { color:var(--ink); text-decoration:none; padding:12px 22px; border:1px solid var(--line); border-radius:999px; font-weight:500; transition:background .2s,border-color .2s; }
+  .links a:hover, .links a:focus-visible { background:var(--pink); border-color:var(--pink); }
+  a:focus-visible, summary:focus-visible { outline:2px solid var(--amber); outline-offset:4px; }
+  footer { padding:40px 0 56px; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1 id="name">Akhil</h1>
+    <p>Phone se code karta hu. Bots, automation aur naye experiments banata hu.</p>
+    <a class="go" href="#kaam">Mera kaam dekho</a>
+  </header>
+  <section class="about">
+    <h2>Main kaun hu</h2>
+    <p>Main Akhil Yadav hu. Mera pura coding setup mere phone me hai, aur yahi site bhi wahin se bani hai.</p>
+    <p>Abhi Python seekh raha hu aur chhote bots aur tools bana raha hu.</p>
+  </section>
+  <section id="kaam">
+    <h2>Mera kaam</h2>
+    <details open><summary>Meri pehli website</summary><p>HTML aur CSS se Termux me banayi, GitHub Pages pe live.</p></details>
+    <details><summary>Chat bot</summary><p>Telegram aur WhatsApp ke liye Python bot. Abhi ban raha hai.</p></details>
+    <details><summary>Automation scripts</summary><p>Roz ke chhote kaam apne aap karne wali scripts.</p></details>
+  </section>
+  <section>
+    <h2>Baat karo</h2>
+    <div class="links"><a href="https://github.com/Akhilydv-07">GitHub</a></div>
+  </section>
+  <footer>Akhil Yadav, 2026</footer>
+</main>
+<script>
+  const name = document.getElementById("name");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let touched = false;
+  function aim(x, y) {
+    const r = name.getBoundingClientRect();
+    name.style.setProperty("--x", (x - r.left) + "px");
+    name.style.setProperty("--y", (y - r.top) + "px");
+  }
+  addEventListener("pointermove", e => { touched = true; aim(e.clientX, e.clientY); });
+  addEventListener("pointerdown", e => { touched = true; aim(e.clientX, e.clientY); });
+  if (!still) {
+    const t0 = performance.now();
+    (function drift(now) {
+      if (touched) return;
+      const r = name.getBoundingClientRect();
+      const p = ((now - t0) / 4000) % 2;
+      const k = p < 1 ? p : 2 - p;
+      name.style.setProperty("--x", (k * r.width) + "px");
+      name.style.setProperty("--y", (r.height * (0.4 + 0.2 * Math.sin(k * 6))) + "px");
+      requestAnimationFrame(drift);
+    })(t0);
+  }
+</script>
+</body>
+</html>
